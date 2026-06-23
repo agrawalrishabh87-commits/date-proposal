@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul ❤️ Priya</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#fff4f6;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:#333;
+}
+
+.screen{
+display:none;
+width:90%;
+max-width:700px;
+text-align:center;
+animation:fade .4s ease;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:2.3rem;
+margin-bottom:10px;
+}
+
+.subtitle{
+margin-bottom:25px;
+color:#666;
+}
+
+.btn{
+padding:14px 35px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+font-size:18px;
+margin:10px;
+transition:.3s;
+}
+
+.yes{
+background:#ff5d8f;
+color:white;
+}
+
+.no{
+background:white;
+border:2px solid #ff5d8f;
+position:relative;
+}
+
+.next{
+background:#ff5d8f;
+color:white;
+}
+
+.option{
+padding:15px;
+margin:12px auto;
+max-width:350px;
+border:2px solid #ddd;
+border-radius:15px;
+cursor:pointer;
+background:white;
+}
+
+.option.selected{
+background:#ff5d8f;
+border-color:#ff5d8f;
+color:white;
+}
+
+.food-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+.food{
+background:white;
+padding:15px;
+border-radius:15px;
+border:2px solid #ddd;
+cursor:pointer;
+}
+
+.food.selected{
+background:#ff5d8f;
+color:white;
+border-color:#ff5d8f;
+}
+
+.summary{
+background:white;
+padding:25px;
+border-radius:20px;
+margin:20px auto;
+max-width:500px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.flatpickr-calendar{
+display:block !important;
+margin:auto;
+border:none !important;
+box-shadow:none !important;
+border-radius:20px !important;
+}
+
+.flatpickr-day.selected{
+background:#ff5d8f !important;
+border-color:#ff5d8f !important;
+}
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.hearts span{
+position:absolute;
+bottom:-50px;
+font-size:20px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+@media(max-width:600px){
+
+.food-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+h1{
+font-size:1.8rem;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="screen active" id="page1">
+
+<h1>Priya, Will You Go On A Date With Me? ❤️</h1>
+
+<p class="subtitle">
+A question worth asking...
+</p>
+
+<button class="btn yes" onclick="nextPage(2)">
+Yes ❤️
+</button>
+
+<button class="btn no" id="noBtn">
+No
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="page2">
+
+<h1>When Are You Free? 📅</h1>
+
+<p class="subtitle">
+Pick a date for our special day
+</p>
+
+<div id="calendar"></div>
+
+<br>
+
+<button class="btn next" onclick="saveDate()">
+Next
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="page3">
+
+<h1>What Time? ⏰</h1>
+
+<div class="option" onclick="selectTime(this,'7:00 PM')">
+Evening - 7:00 PM
+</div>
+
+<div class="option" onclick="selectTime(this,'8:30 PM')">
+Night - 8:30 PM
+</div>
+
+<div class="option" onclick="selectTime(this,'10:00 PM')">
+Late Night - 10:00 PM
+</div>
+
+<button class="btn next" onclick="goFood()">
+Next
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="page4">
+
+<h1>What Are We Feeling? 🍽️</h1>
+
+<div class="food-grid">
+
+<div class="food" onclick="toggleFood(this)">🍕 Pizza</div>
+<div class="food" onclick="toggleFood(this)">🍝 Pasta</div>
+<div class="food" onclick="toggleFood(this)">🍛 Biryani</div>
+<div class="food" onclick="toggleFood(this)">🍢 Kebabs</div>
+<div class="food" onclick="toggleFood(this)">🍔 Burgers</div>
+<div class="food" onclick="toggleFood(this)">🍰 Desserts</div>
+<div class="food" onclick="toggleFood(this)">🍣 Sushi</div>
+<div class="food" onclick="toggleFood(this)">🌮 Tacos</div>
+<div class="food" onclick="toggleFood(this)">🍜 Ramen</div>
+
+</div>
+
+<br>
+
+<button class="btn next" onclick="finishDate()">
+Finish ❤️
+</button>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="screen" id="page5">
+
+<h1>It's A Date, Priya ❤️</h1>
+
+<div class="summary">
+
+<h3>📅 Date</h3>
+<p id="finalDate"></p>
+
+<br>
+
+<h3>⏰ Time</h3>
+<p id="finalTime"></p>
+
+<br>
+
+<h3>🍽️ Food</h3>
+<p id="finalFood"></p>
+
+</div>
+
+<p style="line-height:1.7;">
+Every great love story starts with a simple "Yes". ❤️
+<br><br>
+Thank you for making this moment special, Priya.
+<br>
+I can't wait to create beautiful memories together.
+<br><br>
+— Rahul
+</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+
+let selectedDate="";
+let selectedTime="";
+let selectedFoods=[];
+
+function nextPage(page){
+
+document.querySelectorAll(".screen")
+.forEach(x=>x.classList.remove("active"));
+
+document.getElementById("page"+page)
+.classList.add("active");
+}
+
+const noBtn=document.getElementById("noBtn");
+
+function moveButton(){
+
+let x=Math.random()*300-150;
+let y=Math.random()*200-100;
+
+noBtn.style.transform=
+`translate(${x}px,${y}px)`;
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+flatpickr("#calendar",{
+
+inline:true,
+minDate:"today",
+
+dateFormat:"F d, Y",
+
+onChange:function(selectedDates,dateStr){
+
+selectedDate=dateStr;
+
+}
+
+});
+
+function saveDate(){
+
+if(selectedDate===""){
+alert("Please select a date ❤️");
+return;
+}
+
+nextPage(3);
+
+}
+
+function selectTime(el,time){
+
+document.querySelectorAll(".option")
+.forEach(o=>o.classList.remove("selected"));
+
+el.classList.add("selected");
+
+selectedTime=time;
+}
+
+function goFood(){
+
+if(selectedTime===""){
+alert("Please select a time ❤️");
+return;
+}
+
+nextPage(4);
+}
+
+function toggleFood(el){
+
+el.classList.toggle("selected");
+
+let value=el.innerText;
+
+if(el.classList.contains("selected")){
+
+selectedFoods.push(value);
+
+}else{
+
+selectedFoods=
+selectedFoods.filter(
+item=>item!==value
+);
+
+}
+}
+
+function finishDate(){
+
+if(selectedFoods.length===0){
+
+alert("Pick at least one food ❤️");
+return;
+}
+
+document.getElementById("finalDate")
+.innerText=selectedDate;
+
+document.getElementById("finalTime")
+.innerText=selectedTime;
+
+document.getElementById("finalFood")
+.innerText=selectedFoods.join(", ");
+
+nextPage(5);
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let div=document.createElement("div");
+
+div.className="confetti";
+
+div.style.left=Math.random()*100+"vw";
+
+div.style.background=
+`hsl(${Math.random()*360},100%,60%)`;
+
+div.style.animationDelay=
+Math.random()*2+"s";
+
+document.body.appendChild(div);
+
+}
+
+}
+
+const hearts=document.querySelector(".hearts");
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("span");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(5+Math.random()*6)+"s";
+
+heart.style.fontSize=
+(15+Math.random()*15)+"px";
+
+hearts.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
